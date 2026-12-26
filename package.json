@@ -1,0 +1,22 @@
+{
+  "name": "job-net-sample",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "export:svg": "bash scripts/export-drawio.sh"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.3.6",
+    "sharp": "^0.35.3"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

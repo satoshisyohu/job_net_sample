@@ -1,0 +1,19 @@
+/* ジョブネット図や広い表を見やすくするため本文幅を広げる */
+:root {
+	--sl-content-width: 64rem;
+}
+
+/* 表の数値・時刻列が折り返さないようにする */
+.sl-markdown-content table td,
+.sl-markdown-content table th {
+	white-space: nowrap;
+}
+.sl-markdown-content table td:last-child {
+	white-space: normal;
+	min-width: 16rem;
+}
+
+/* トップページの見出しを単語の途中で折り返さない */
+.hero h1 {
+	word-break: keep-all;
+}
