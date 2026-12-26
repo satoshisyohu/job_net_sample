@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="ja" dir="ltr" data-theme="dark" data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>JN_PREMIUM 保険料収納 | 夜間バッチ ジョブネット</title><link rel="canonical" href="https://satoshisyohu.github.io/job_net_sample/jobnets/jn-premium/"/><link rel="sitemap" href="/job_net_sample/sitemap-index.xml"/><link rel="shortcut icon" href="/job_net_sample/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="JN_PREMIUM 保険料収納"/><meta property="og:type" content="article"/><meta property="og:url" content="https://satoshisyohu.github.io/job_net_sample/jobnets/jn-premium/"/><meta property="og:locale" content="ja"/><meta property="og:description" content="口座振替・クレジットカードの収納結果を取り込んで消込を行い、未収契約の失効判定と督促データ作成までを行います。"/><meta property="og:site_name" content="夜間バッチ ジョブネット"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="口座振替・クレジットカードの収納結果を取り込んで消込を行い、未収契約の失効判定と督促データ作成までを行います。"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/job_net_sample/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/job_net_sample/_astro/common.CAVX9NVK.css"><style>@layer starlight.components.icon{svg[data-astro-cid-hkc32dio]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+</style><script type="module" src="/job_net_sample/_astro/page.Bqi_3Aqh.js"></script><style>.jobnet[data-astro-cid-opwxffob]{margin-block:1.5rem}.jobnet-canvas[data-astro-cid-opwxffob]{border:1px solid var(--sl-color-gray-5);background:#fff;border-radius:.5rem;padding:.5rem;display:block;overflow-x:auto}.jobnet-canvas[data-astro-cid-opwxffob] img[data-astro-cid-opwxffob]{width:100%;height:auto;display:block}figcaption[data-astro-cid-opwxffob]{font-size:var(--sl-text-sm);color:var(--sl-color-gray-3);flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;margin-top:.5rem;display:flex}.jobnet-links[data-astro-cid-opwxffob]{flex-wrap:wrap;gap:0 1rem;display:flex}
+</style></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>コンテンツにスキップ</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/job_net_sample/" class="site-title sl-flex" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>夜間バッチ ジョブネット</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;検索&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="検索" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>検索</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="検索" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>キャンセル</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/job_net_sample/_astro/Search.astro_astro_type_script_index_0_lang.DrpfdXkR.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>テーマの選択</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>ダーク</option><option value="light" data-astro-cid-2z5xp7gb>ライト</option><option value="auto" selected data-astro-cid-2z5xp7gb>自動</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="メイン" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>メニュー</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1a5adpb" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>はじめに</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/overview/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>夜間バッチの概要</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/overview/timetable/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>タイムテーブル</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>ジョブネット</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_NIGHTLY 全体</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-pre/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_PRE 前処理</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-contract/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_CONTRACT 契約管理</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-premium/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_PREMIUM 保険料収納</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-claim/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_CLAIM 保険金・給付金支払</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-account/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_ACCOUNT 会計連携</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-monthend/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_MONTHEND 月末処理</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-post/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_POST 後処理・開局準備</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>運用</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/operations/incident/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>障害時の対応</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>記載ガイド</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/guides/drawio-rules/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>ジョブネット図の記載ルール</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/guides/add-jobnet/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>ジョブネットの追加・変更手順</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>テーマの選択</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>ダーク</option><option value="light" data-astro-cid-2z5xp7gb>ライト</option><option value="auto" selected data-astro-cid-2z5xp7gb>自動</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="ja" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>JN_PREMIUM 保険料収納</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content">
+<p>口座振替・クレジットカードの収納結果を取り込んで消込を行い、未収契約の失効判定と督促データ作成までを行います。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="基本情報">基本情報</h2><a class="sl-anchor-link" href="#基本情報"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “基本情報”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ジョブネットID</td>
+<td><code dir="auto">JN_PREMIUM</code></td>
+</tr>
+<tr>
+<td>実行日</td>
+<td>毎日</td>
+</tr>
+<tr>
+<td>起動条件</td>
+<td><a href="../jn-pre/">JN_PRE</a> 正常終了</td>
+</tr>
+<tr>
+<td>計画時刻</td>
+<td>21:40 〜 00:40</td>
+</tr>
+<tr>
+<td>終了期限</td>
+<td><strong>01:00</strong></td>
+</tr>
+<tr>
+<td>後続ジョブネット</td>
+<td><a href="../jn-account/">JN_ACCOUNT</a></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="ジョブネット図">ジョブネット図</h2><a class="sl-anchor-link" href="#ジョブネット図"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “ジョブネット図”</span></a></div>
+<figure class="jobnet not-content" data-astro-cid-opwxffob><a class="jobnet-canvas" href="/job_net_sample/jobnets/svg/jn_premium.svg" target="_blank" rel="noopener" title="原寸で表示" data-astro-cid-opwxffob><img src="/job_net_sample/jobnets/svg/jn_premium.svg" alt="JN_PREMIUM 保険料収納" loading="lazy" data-astro-cid-opwxffob></a><figcaption data-astro-cid-opwxffob><span data-astro-cid-opwxffob>JN_PREMIUM 保険料収納</span><span class="jobnet-links" data-astro-cid-opwxffob><a href="/job_net_sample/jobnets/svg/jn_premium.svg" target="_blank" rel="noopener" data-astro-cid-opwxffob>原寸で表示</a><a href="https://viewer.diagrams.net/?highlight=0000ff&amp;nav=1&amp;layers=1#Uhttps%3A%2F%2Fsatoshisyohu.github.io%2Fjob_net_sample%2Fjobnets%2Fjn_premium.drawio" target="_blank" rel="noopener" data-astro-cid-opwxffob>ビューアで開く（ジョブ詳細のツールチップ付き）</a><a href="/job_net_sample/jobnets/jn_premium.drawio" download data-astro-cid-opwxffob>.drawio をダウンロード</a></span></figcaption></figure><script type="module">var e=`https://viewer.diagrams.net/js/viewer-static.min.js`;if(document.querySelector(`.jobnet .mxgraph`)&&!document.querySelector(`script[src="${e}"]`)){let t=document.createElement(`script`);t.src=e,t.async=!0,document.head.appendChild(t)}</script>
+<aside aria-label="ジョブネット間の待合せ" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>ジョブネット間の待合せ</p><div class="starlight-aside__content"><p>PRM070 は JN_CONTRACT の正常終了も待ちます（解約済み契約を判定対象から除くため待合せ）。
+ジョブネット単位の先行条件ではないため、JN_PREMIUM 自体は JN_CONTRACT の終了を待たずに起動します。</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="ジョブ一覧">ジョブ一覧</h2><a class="sl-anchor-link" href="#ジョブ一覧"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “ジョブ一覧”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>ジョブID</th>
+<th>ジョブ名</th>
+<th>実行基盤</th>
+<th>開始条件</th>
+<th>予定</th>
+<th>終了期限</th>
+<th>処理内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRM010</td>
+<td>口座振替結果受信待ち</td>
+<td>ジョブ管理サーバ</td>
+<td>ジョブネット起動時 かつ 22:00 到来</td>
+<td>22:00〜22:30</td>
+<td>23:30</td>
+<td>収納代行会社から口座振替結果ファイル（全銀協フォーマット）の到着を待つ。</td>
+</tr>
+<tr>
+<td>PRM020</td>
+<td>カード決済結果受信待ち</td>
+<td>ジョブ管理サーバ</td>
+<td>ジョブネット起動時 かつ 22:00 到来</td>
+<td>22:00〜22:30</td>
+<td>23:30</td>
+<td>カード決済代行会社から決済結果ファイルの到着を待つ。</td>
+</tr>
+<tr>
+<td>PRM030</td>
+<td>口座振替結果取込</td>
+<td>Dataflow</td>
+<td>PRM010 正常終了</td>
+<td>22:30〜22:50</td>
+<td>-</td>
+<td>振替結果（振替済・資金不足・口座解約など）を収納テーブルに取り込む。</td>
+</tr>
+<tr>
+<td>PRM040</td>
+<td>カード決済結果取込</td>
+<td>Dataflow</td>
+<td>PRM020 正常終了</td>
+<td>22:30〜22:50</td>
+<td>-</td>
+<td>カード決済結果（承認・否認）を収納テーブルに取り込む。</td>
+</tr>
+<tr>
+<td>PRM050</td>
+<td>収納消込</td>
+<td>Dataflow</td>
+<td>PRM030 &amp; PRM040 正常終了</td>
+<td>22:50〜23:30</td>
+<td>-</td>
+<td>請求データと収納結果を突合し、保険料の入金を契約ごとに消し込む。</td>
+</tr>
+<tr>
+<td>PRM060</td>
+<td>未収契約抽出</td>
+<td>GKE</td>
+<td>PRM050 正常終了</td>
+<td>23:30〜23:50</td>
+<td>-</td>
+<td>当月保険料が未入金の契約を抽出する。</td>
+</tr>
+<tr>
+<td>PRM070</td>
+<td>払込猶予・失効判定</td>
+<td>GKE</td>
+<td>PRM060 正常終了 かつ JN_CONTRACT 正常終了</td>
+<td>23:50〜00:20</td>
+<td>-</td>
+<td>払込猶予期間を過ぎた未収契約を失効と判定する。解約済み契約は対象外。</td>
+</tr>
+<tr>
+<td>PRM080</td>
+<td>督促・失効予告データ作成</td>
+<td>GKE</td>
+<td>PRM070 正常終了</td>
+<td>00:20〜00:40</td>
+<td>01:00</td>
+<td>督促状・失効予告通知の作成対象データを作る（印刷は JN_POST）。</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="dataflow-の設定">Dataflow の設定</h2><a class="sl-anchor-link" href="#dataflow-の設定"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Dataflow の設定”</span></a></div>
+<p>Dataflow で動くジョブの実行設定です。オートスケーリング（スループットベース）で、初期ワーカー数から最大ワーカー数の範囲でワーカー数が増減します。</p>
+<table>
+<thead>
+<tr>
+<th>ジョブID</th>
+<th>ジョブ名</th>
+<th>マシンタイプ</th>
+<th>初期ワーカー数</th>
+<th>最大ワーカー数</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRM030</td>
+<td>口座振替結果取込</td>
+<td><code dir="auto">n2-standard-4</code></td>
+<td>2</td>
+<td>8</td>
+<td>月初は振替件数が増えるため最大 8</td>
+</tr>
+<tr>
+<td>PRM040</td>
+<td>カード決済結果取込</td>
+<td><code dir="auto">n2-standard-2</code></td>
+<td>1</td>
+<td>4</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PRM050</td>
+<td>収納消込</td>
+<td><code dir="auto">n2-highmem-4</code></td>
+<td>4</td>
+<td>20</td>
+<td>請求と収納の突合（結合）でメモリを多く使う</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="異常時の対応">異常時の対応</h2><a class="sl-anchor-link" href="#異常時の対応"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “異常時の対応”</span></a></div>
+<ul>
+<li><strong>PRM010 口座振替結果受信待ち</strong>: 期限 23:30 までに未着なら収納代行会社へ電話確認。到着後に本ジョブから再開。</li>
+<li><strong>PRM020 カード決済結果受信待ち</strong>: 期限 23:30 までに未着なら決済代行会社へ確認。</li>
+<li><strong>PRM050 収納消込</strong>: 突合不一致は保留データとして出力し、翌営業日に収納担当が確認する。</li>
+<li><strong>PRM070 払込猶予・失効判定</strong>: 失効判定は契約者への影響が大きい。異常終了時は結果をロールバックしてからリラン。</li>
+<li>上記以外は<a href="../../operations/incident/">障害時の対応</a>の共通手順に従ってください。</li>
+</ul></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/job_net_sample/jobnets/jn-contract/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>前へ<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>JN_CONTRACT 契約管理</span></span></a><a href="/job_net_sample/jobnets/jn-claim/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>次へ<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>JN_CLAIM 保険金・給付金支払</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

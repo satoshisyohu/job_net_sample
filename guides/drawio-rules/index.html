@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="ja" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>ジョブネット図の記載ルール | 夜間バッチ ジョブネット</title><link rel="canonical" href="https://satoshisyohu.github.io/job_net_sample/guides/drawio-rules/"/><link rel="sitemap" href="/job_net_sample/sitemap-index.xml"/><link rel="shortcut icon" href="/job_net_sample/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="ジョブネット図の記載ルール"/><meta property="og:type" content="article"/><meta property="og:url" content="https://satoshisyohu.github.io/job_net_sample/guides/drawio-rules/"/><meta property="og:locale" content="ja"/><meta property="og:description" content="draw.io でジョブネット図を描くときの、レイアウト・図形・色・ラベルの決まり"/><meta property="og:site_name" content="夜間バッチ ジョブネット"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="draw.io でジョブネット図を描くときの、レイアウト・図形・色・ラベルの決まり"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/job_net_sample/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/job_net_sample/_astro/common.CAVX9NVK.css"><style>@layer starlight.components.icon{svg[data-astro-cid-hkc32dio]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+</style><script type="module" src="/job_net_sample/_astro/page.Bqi_3Aqh.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>コンテンツにスキップ</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/job_net_sample/" class="site-title sl-flex" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>夜間バッチ ジョブネット</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;検索&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="検索" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>検索</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="検索" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>キャンセル</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/job_net_sample/_astro/Search.astro_astro_type_script_index_0_lang.DrpfdXkR.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>テーマの選択</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>ダーク</option><option value="light" data-astro-cid-2z5xp7gb>ライト</option><option value="auto" selected data-astro-cid-2z5xp7gb>自動</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="メイン" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>メニュー</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1a5adpb" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>はじめに</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/overview/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>夜間バッチの概要</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/overview/timetable/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>タイムテーブル</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>ジョブネット</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_NIGHTLY 全体</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-pre/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_PRE 前処理</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-contract/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_CONTRACT 契約管理</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-premium/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_PREMIUM 保険料収納</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-claim/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_CLAIM 保険金・給付金支払</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-account/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_ACCOUNT 会計連携</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-monthend/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_MONTHEND 月末処理</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/jobnets/jn-post/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JN_POST 後処理・開局準備</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>運用</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/operations/incident/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>障害時の対応</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>記載ガイド</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/guides/drawio-rules/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>ジョブネット図の記載ルール</span></a></li><li data-astro-cid-rmhv4bp6><a href="/job_net_sample/guides/add-jobnet/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>ジョブネットの追加・変更手順</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>テーマの選択</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>ダーク</option><option value="light" data-astro-cid-2z5xp7gb>ライト</option><option value="auto" selected data-astro-cid-2z5xp7gb>自動</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>目次<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>概要</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#編集ツール" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>編集ツール</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#レイアウト" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>レイアウト</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#図形と色" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>図形と色</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#実行基盤のバッジ" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>実行基盤のバッジ</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ラベルの書き方" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>ラベルの書き方</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#矢印と期限線" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>矢印と期限線</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#レイヤ" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>レイヤ</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ジョブの属性データ" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>ジョブの属性（データ）</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/job_net_sample/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.Dzdv2VBQ.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">目次</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>概要</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#編集ツール" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>編集ツール</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#レイアウト" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>レイアウト</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#図形と色" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>図形と色</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#実行基盤のバッジ" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>実行基盤のバッジ</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ラベルの書き方" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>ラベルの書き方</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#矢印と期限線" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>矢印と期限線</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#レイヤ" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>レイヤ</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ジョブの属性データ" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>ジョブの属性（データ）</span></a></li></ul></nav></starlight-toc><script type="module" src="/job_net_sample/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="ja" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>ジョブネット図の記載ルール</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>ジョブネット図は draw.io（diagrams.net）で描きます。誰が描いても同じ読み方ができるように、次のルールに従ってください。
+迷ったら既存の図（例: <code dir="auto">public/jobnets/jn_premium.drawio</code>）をコピーして描き始めるのが確実です。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="編集ツール">編集ツール</h2><a class="sl-anchor-link" href="#編集ツール"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “編集ツール”</span></a></div>
+<ul>
+<li><strong>VS Code</strong>: 拡張機能 <a href="https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio">Draw.io Integration</a>（<code dir="auto">hediet.vscode-drawio</code>）を入れると、<code dir="auto">.drawio</code> ファイルを VS Code の中で直接編集できます。このリポジトリの推奨拡張に入れてあります。</li>
+<li><strong>デスクトップ版 / Web 版</strong>: <a href="https://github.com/jgraph/drawio-desktop/releases">draw.io Desktop</a> または <a href="https://app.diagrams.net/">app.diagrams.net</a> で開いて編集し、同じファイル名で保存します。</li>
+</ul>
+<p>ファイルは<strong>非圧縮の XML</strong> で保存してください（draw.io の初期設定のままで問題ありません）。差分がレビューしやすくなります。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="レイアウト">レイアウト</h2><a class="sl-anchor-link" href="#レイアウト"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “レイアウト”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>ルール</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>横軸</td>
+<td>時刻。左から右へ時間が進む</td>
+</tr>
+<tr>
+<td>縮尺</td>
+<td>サブジョブネット図は 1 時間 = 480px（10分 = 80px）、メイン図は 1 時間 = 180px</td>
+</tr>
+<tr>
+<td>箱の位置</td>
+<td>左端 = 予定開始時刻</td>
+</tr>
+<tr>
+<td>箱の幅</td>
+<td>予定処理時間 − 36px（後続の箱との間に矢印の隙間を残すため）</td>
+</tr>
+<tr>
+<td>レーン（横の帯）</td>
+<td>業務のまとまりごとに分ける（例: 受信／取込・消込／判定・通知）</td>
+</tr>
+<tr>
+<td>先行条件レーン</td>
+<td>一番上に置き、他ジョブネットの終了や時刻起動を灰色の破線の箱で描く</td>
+</tr>
+<tr>
+<td>行の高さ</td>
+<td>104px（箱の高さは 86px）</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="図形と色">図形と色</h2><a class="sl-anchor-link" href="#図形と色"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “図形と色”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>図形</th>
+<th>意味</th>
+<th>スタイル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>青の角丸四角</td>
+<td>ジョブ</td>
+<td>塗り <code dir="auto">#dae8fc</code> / 線 <code dir="auto">#6c8ebf</code></td>
+</tr>
+<tr>
+<td>オレンジの書類形</td>
+<td>ファイル到着待ちジョブ</td>
+<td>塗り <code dir="auto">#ffe6cc</code> / 線 <code dir="auto">#d79b00</code></td>
+</tr>
+<tr>
+<td>緑の二重線四角</td>
+<td>サブジョブネット（メイン図のみ）</td>
+<td>塗り <code dir="auto">#d5e8d4</code> / 線 <code dir="auto">#82b366</code></td>
+</tr>
+<tr>
+<td>灰色の破線の角丸四角</td>
+<td>先行条件（他ジョブネットの終了・時刻）</td>
+<td>塗り <code dir="auto">#f5f5f5</code> / 線 <code dir="auto">#666666</code>、破線</td>
+</tr>
+<tr>
+<td>赤のひし形</td>
+<td>マイルストーン（オンライン開局など）</td>
+<td>塗り <code dir="auto">#f8cecc</code> / 線 <code dir="auto">#b85450</code></td>
+</tr>
+<tr>
+<td>枠線が破線</td>
+<td>月末営業日のみ実行</td>
+<td>上の各図形に <code dir="auto">dashed=1</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="実行基盤のバッジ">実行基盤のバッジ</h2><a class="sl-anchor-link" href="#実行基盤のバッジ"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “実行基盤のバッジ”</span></a></div>
+<p>ジョブがどこで動くかは、箱の右上に付ける**バッジ（Google Cloud のアイコン＋名前）**で示します。</p>
+<table>
+<thead>
+<tr>
+<th>バッジ</th>
+<th>実行基盤</th>
+<th>使い分けの目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataflow のアイコン＋「Dataflow」</td>
+<td>Google Cloud Dataflow</td>
+<td>大量データの取込・変換・集計</td>
+</tr>
+<tr>
+<td>GKE のアイコン＋「GKE」</td>
+<td>Google Kubernetes Engine</td>
+<td>業務ロジック・判定・外部連携</td>
+</tr>
+<tr>
+<td>バッジなし</td>
+<td>ジョブ管理サーバ</td>
+<td>ファイル到着待ち、バックアップ、閉局確認など</td>
+</tr>
+</tbody>
+</table>
+<p>アイコンは draw.io 標準の Google Cloud 図形を使います。左下の「その他の図形」で <strong>Google Cloud Platform</strong> を有効にすると、図形パネルに出てきます。</p>
+<table>
+<thead>
+<tr>
+<th>実行基盤</th>
+<th>アイコンのスタイル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataflow</td>
+<td><code dir="auto">shape=mxgraph.gcp2.cloud_dataflow;fillColor=#5184F3;strokeColor=none;</code></td>
+</tr>
+<tr>
+<td>GKE</td>
+<td><code dir="auto">shape=mxgraph.gcp2.container_engine;fillColor=#5184F3;strokeColor=none;</code>（図形パネルでの名前は Kubernetes Engine）</td>
+</tr>
+</tbody>
+</table>
+<p>バッジは<strong>ジョブの箱の子要素</strong>にしてあるので、箱を動かすと一緒に動きます。新しいジョブに付けるときは、既存のバッジをコピーして新しいジョブの箱の上に貼り付け、文字とアイコンを差し替えるのが簡単です。</p>
+<p>Google Cloud のアイコンは、小さく表示すると製品ごとの見分けがつきにくくなります。そのため、アイコンだけにせず、必ず製品名の文字を添えてください。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ラベルの書き方">ラベルの書き方</h2><a class="sl-anchor-link" href="#ラベルの書き方"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “ラベルの書き方”</span></a></div>
+<p>箱の中は次の順で書きます。</p>
+<div class="expressive-code"><link rel="stylesheet" href="/job_net_sample/_astro/ec.w36nc.css"><script type="module" src="/job_net_sample/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">PRM050                  ← ジョブID（太字）</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">収納消込                 ← ジョブ名</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">🕘 22:00 起動            ← 時刻起動がある場合のみ</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">予定 22:50〜23:30        ← 予定開始〜予定終了</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">⌛ 期限 23:30            ← ジョブ単位の終了期限がある場合のみ（赤 #C00000）</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">n2-highmem-4 × 4〜20    ← Dataflow の場合のみ。マシンタイプ × 初期〜最大ワーカー数（青 #1a4fbf、9px）</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="クリップボードにコピー" data-copied="コピーしました！" data-code="PRM050                  ← ジョブID（太字）収納消込                 ← ジョブ名🕘 22:00 起動            ← 時刻起動がある場合のみ予定 22:50〜23:30        ← 予定開始〜予定終了⌛ 期限 23:30            ← ジョブ単位の終了期限がある場合のみ（赤 #C00000）n2-highmem-4 × 4〜20    ← Dataflow の場合のみ。マシンタイプ × 初期〜最大ワーカー数（青 #1a4fbf、9px）"><div></div></button></div></figure></div>
+<p>Dataflow の設定を変えたときは、図のこの行、ジョブの属性、ページの「Dataflow の設定」表の 3 か所を直してください。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="矢印と期限線">矢印と期限線</h2><a class="sl-anchor-link" href="#矢印と期限線"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “矢印と期限線”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>線</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>黒の実線矢印</td>
+<td>先行ジョブが正常終了したら起動する</td>
+</tr>
+<tr>
+<td>灰色の破線矢印＋ラベル</td>
+<td>条件付きの依存（「月末のみ」）、他ジョブネットのジョブとの待合せ（「待合せ」）</td>
+</tr>
+<tr>
+<td>赤の縦線</td>
+<td>ジョブネットの終了期限</td>
+</tr>
+</tbody>
+</table>
+<p>矢印は箱の<strong>右辺から出して左辺に入れる</strong>のが基本です（スタイル: <code dir="auto">edgeStyle=orthogonalEdgeStyle</code>）。線が他の箱を横切る場合は、出入りの位置を上辺・下辺に変えて避けます。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="レイヤ">レイヤ</h2><a class="sl-anchor-link" href="#レイヤ"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “レイヤ”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>レイヤ</th>
+<th>内容</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>時間軸</td>
+<td>時刻の目盛り、グリッド線、期限線</td>
+<td>ロックしてあるので、うっかり動かさない。編集時は「レイヤ」パネルでロックを外す</td>
+</tr>
+<tr>
+<td>ジョブ</td>
+<td>レーン、ジョブ、矢印</td>
+<td>普段の編集はこのレイヤ</td>
+</tr>
+<tr>
+<td>凡例</td>
+<td>凡例</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="ジョブの属性データ">ジョブの属性（データ）</h2><a class="sl-anchor-link" href="#ジョブの属性データ"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “ジョブの属性（データ）”</span></a></div>
+<p>ジョブの箱には、右クリック →「データを編集」で次の属性を付けています。ビューアで開くと、<code dir="auto">tooltip</code> の内容がマウスオーバーで表示されます。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>内容</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">job_id</code></td>
+<td>ジョブID</td>
+<td><code dir="auto">PRM010</code></td>
+</tr>
+<tr>
+<td><code dir="auto">job_name</code></td>
+<td>ジョブ名</td>
+<td><code dir="auto">口座振替結果受信待ち</code></td>
+</tr>
+<tr>
+<td><code dir="auto">job_type</code></td>
+<td>種別</td>
+<td><code dir="auto">ファイル待ち</code></td>
+</tr>
+<tr>
+<td><code dir="auto">platform</code></td>
+<td>実行基盤</td>
+<td><code dir="auto">Dataflow</code> / <code dir="auto">GKE</code> / <code dir="auto">ジョブ管理サーバ</code></td>
+</tr>
+<tr>
+<td><code dir="auto">df_machine_type</code></td>
+<td>Dataflow のマシンタイプ（Dataflow のみ）</td>
+<td><code dir="auto">n2-highmem-4</code></td>
+</tr>
+<tr>
+<td><code dir="auto">df_num_workers</code></td>
+<td>Dataflow の初期ワーカー数（Dataflow のみ）</td>
+<td><code dir="auto">4</code></td>
+</tr>
+<tr>
+<td><code dir="auto">df_max_workers</code></td>
+<td>Dataflow の最大ワーカー数（Dataflow のみ）</td>
+<td><code dir="auto">20</code></td>
+</tr>
+<tr>
+<td><code dir="auto">start_condition</code></td>
+<td>開始条件</td>
+<td><code dir="auto">ジョブネット起動時 かつ 22:00 到来</code></td>
+</tr>
+<tr>
+<td><code dir="auto">deadline</code></td>
+<td>終了期限</td>
+<td><code dir="auto">23:30</code></td>
+</tr>
+<tr>
+<td><code dir="auto">tooltip</code></td>
+<td>処理内容と異常時の対応</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="ヒント" class="starlight-aside starlight-aside--tip"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path fill-rule="evenodd" d="M1.44 8.855v-.001l3.527-3.516c.34-.344.802-.541 1.285-.548h6.649l.947-.947c3.07-3.07 6.207-3.072 7.62-2.868a1.821 1.821 0 0 1 1.557 1.557c.204 1.413.203 4.55-2.868 7.62l-.946.946v6.649a1.845 1.845 0 0 1-.549 1.286l-3.516 3.528a1.844 1.844 0 0 1-3.11-.944l-.858-4.275-4.52-4.52-2.31-.463-1.964-.394A1.847 1.847 0 0 1 .98 10.693a1.843 1.843 0 0 1 .46-1.838Zm5.379 2.017-3.873-.776L6.32 6.733h4.638l-4.14 4.14Zm8.403-5.655c2.459-2.46 4.856-2.463 5.89-2.33.134 1.035.13 3.432-2.329 5.891l-6.71 6.71-3.561-3.56 6.71-6.711Zm-1.318 15.837-.776-3.873 4.14-4.14v4.639l-3.364 3.374Z" clip-rule="evenodd"/><path d="M9.318 18.345a.972.972 0 0 0-1.86-.561c-.482 1.435-1.687 2.204-2.934 2.619a8.22 8.22 0 0 1-1.23.302c.062-.365.157-.79.303-1.229.415-1.247 1.184-2.452 2.62-2.935a.971.971 0 1 0-.62-1.842c-.12.04-.236.084-.35.13-2.02.828-3.012 2.588-3.493 4.033a10.383 10.383 0 0 0-.51 2.845l-.001.016v.063c0 .536.434.972.97.972H2.24a7.21 7.21 0 0 0 .878-.065c.527-.063 1.248-.19 2.02-.447 1.445-.48 3.205-1.472 4.033-3.494a5.828 5.828 0 0 0 .147-.407Z"/></svg>ヒント</p><div class="starlight-aside__content"><p>図の内容とページの「ジョブ一覧」表は手で同期しています。図を変えたら表も直してください。</p></div></aside>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/job_net_sample/operations/incident/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>前へ<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>障害時の対応</span></span></a><a href="/job_net_sample/guides/add-jobnet/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>次へ<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>ジョブネットの追加・変更手順</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
