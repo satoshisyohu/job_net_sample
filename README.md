@@ -49,7 +49,14 @@ npm run dev          # http://localhost:4321/
 
 ## GitHub Pages への公開
 
-1. GitHub のリポジトリで **Settings → Pages → Source** を **GitHub Actions** にする
-2. `main` ブランチに push すると `.github/workflows/deploy.yml` が動き、公開される
+push するとブランチごとに公開されます。公開物は `gh-pages` ブランチにまとめ、GitHub Pages はそこから配信します。
 
-公開 URL とベースパス（`/<リポジトリ名>/`）は `actions/configure-pages` から自動で渡すので、`astro.config.mjs` を書き換える必要はありません。
+| ブランチ | 公開 URL |
+| --- | --- |
+| `main` | https://satoshisyohu.github.io/job_net_sample/ |
+| それ以外（例: `feature/hugo-hextra`） | https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/ |
+
+- ブランチ名の `/` などの記号は `-` に置き換えます。
+- ブランチを削除すると、そのブランチのプレビューも自動で削除されます（`.github/workflows/cleanup-preview.yml`）。
+- 公開 URL とベースパスはビルド時に環境変数で渡すので、`astro.config.mjs` を書き換える必要はありません。
+- 初回だけ、GitHub の **Settings → Pages** で Source を「Deploy from a branch」、Branch を `gh-pages` / `/ (root)` にします。

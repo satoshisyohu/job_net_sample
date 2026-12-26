@@ -75,12 +75,23 @@ npm run dev
 
 ## 4. 公開する
 
-main ブランチにマージすると、GitHub Actions（`.github/workflows/deploy.yml`）が次の順に動きます。
+push すると、GitHub Actions（`.github/workflows/deploy.yml`）が次の順に動き、**ブランチごとに**公開します。
 
 1. draw.io Desktop をインストールし、`.drawio` をすべて SVG に書き出す
 2. Starlight でサイトをビルドする
-3. GitHub Pages に公開する
+3. `gh-pages` ブランチに置き、GitHub Pages で公開する
+
+| ブランチ | 公開先 |
+| --- | --- |
+| `main` | `https://<owner>.github.io/<repo>/` |
+| それ以外 | `https://<owner>.github.io/<repo>/preview/<ブランチ名>/`（`/` は `-` に置き換え） |
+
+プルリクエストを出す前に、自分のブランチのプレビューで見た目を確認できます。
+ブランチを削除すると、そのブランチのプレビューも自動で削除されます。
 
 ### 初回だけ必要な設定
 
-GitHub のリポジトリで **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にしてください。
+GitHub のリポジトリで **Settings → Pages → Build and deployment** を次のようにしてください。
+
+- **Source**: Deploy from a branch
+- **Branch**: `gh-pages` / `/ (root)`

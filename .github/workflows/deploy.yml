@@ -1,33 +1,47 @@
-name: Deploy docs to GitHub Pages
+name: Build and deploy docs
 
+# main      → https://<owner>.github.io/<repo>/
+# それ以外  → https://<owner>.github.io/<repo>/preview/<ブランチ名>/
+# 公開物は gh-pages ブランチにまとめ、GitHub Pages は gh-pages ブランチから配信する。
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write # gh-pages ブランチへの push に必要
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  # 同じブランチの古い実行は取り消す
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   # SVG 書き出しに使う draw.io Desktop のバージョン（ローカルと揃えると見た目の差が出にくい）
   DRAWIO_VERSION: 33.0.9
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v6
+      - name: Decide publish path
+        id: target
+        run: |
+          owner="$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [[ "${GITHUB_REF_NAME}" == "main" ]]; then
+            dir=""
+          else
+            # feature/foo-bar → preview/feature-foo-bar
+            slug="$(echo "${GITHUB_REF_NAME}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')"
+            dir="preview/${slug}"
+          fi
+          echo "dir=${dir}" >> "$GITHUB_OUTPUT"
+          echo "site=https://${owner}.github.io" >> "$GITHUB_OUTPUT"
+          echo "base_path=/${repo}${dir:+/${dir}}" >> "$GITHUB_OUTPUT"
+          echo "公開先: https://${owner}.github.io/${repo}/${dir:+${dir}/}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -50,23 +64,25 @@ jobs:
         run: npm ci
 
       - name: Build site
-        run: npm run build
+        run: |
+          npm run build
+          # _astro/ などアンダースコアで始まるフォルダを GitHub Pages（Jekyll）に無視させない
+          touch dist/.nojekyll
         env:
-          SITE_URL: ${{ steps.pages.outputs.origin }}
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.target.outputs.site }}
+          BASE_PATH: ${{ steps.target.outputs.base_path }}
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+      - name: Deploy to gh-pages
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+          branch: gh-pages
+          folder: dist
+          # main はルート、それ以外は preview/<ブランチ名>/ に置く
+          target-folder: ${{ steps.target.outputs.dir }}
+          # 古いファイルは消すが、main のデプロイでプレビューを消さないようにする
+          clean: true
+          clean-exclude: |
+            preview/
+          # 別ブランチのデプロイと同時に走っても上書きせず、rebase して push する
+          force: false
+          commit-message: "deploy: ${{ github.ref_name }}@${{ github.sha }}"
