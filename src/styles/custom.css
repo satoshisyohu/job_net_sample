@@ -3,14 +3,20 @@
 	--sl-content-width: 64rem;
 }
 
-/* 表の数値・時刻列が折り返さないようにする */
-.sl-markdown-content table td,
-.sl-markdown-content table th {
+/* 表は基本的に折り返さず、最後の列（説明）だけ折り返す */
+.sl-markdown-content table th,
+.sl-markdown-content table td {
 	white-space: nowrap;
 }
 .sl-markdown-content table td:last-child {
 	white-space: normal;
-	min-width: 16rem;
+	min-width: 14rem;
+}
+/* ジョブ一覧（7 列の表）は、ジョブ名と開始条件も折り返す */
+.sl-markdown-content table:has(th:nth-child(7)) td:nth-child(2),
+.sl-markdown-content table:has(th:nth-child(7)) td:nth-child(4) {
+	white-space: normal;
+	min-width: 8rem;
 }
 
 /* トップページの見出しを単語の途中で折り返さない */
