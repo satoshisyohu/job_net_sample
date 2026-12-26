@@ -74,6 +74,13 @@ hugo server          # http://localhost:1313/
 
 ## GitHub Pages への公開
 
-- どのブランチに push しても、CI は SVG 書き出しと Hugo ビルドまで行います（壊れていないかの確認）。
-- `main` ブランチのときだけ GitHub Pages に公開します。
-- 公開 URL とベースパスは `actions/configure-pages` から `--baseURL` で渡すので、`hugo.yaml` の `baseURL` を書き換える必要はありません。
+push するとブランチごとに公開されます。公開物は `gh-pages` ブランチにまとめ、GitHub Pages はそこから配信します。
+
+| ブランチ | 公開 URL |
+| --- | --- |
+| `main` | https://satoshisyohu.github.io/job_net_sample/ |
+| それ以外（例: `feature/hugo-hextra`） | https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/ |
+
+- ブランチ名の `/` などの記号は `-` に置き換えます。
+- ブランチを削除すると、そのブランチのプレビューも自動で削除されます（main の `.github/workflows/cleanup-preview.yml`）。
+- 公開 URL は `--baseURL` でビルド時に渡すので、`hugo.yaml` の `baseURL` を書き換える必要はありません。

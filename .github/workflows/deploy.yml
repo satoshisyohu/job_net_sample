@@ -1,17 +1,19 @@
-name: Deploy docs to GitHub Pages
+name: Build and deploy docs
 
+# main      → https://<owner>.github.io/<repo>/
+# それ以外  → https://<owner>.github.io/<repo>/preview/<ブランチ名>/
+# 公開物は gh-pages ブランチにまとめ、GitHub Pages は gh-pages ブランチから配信する。
 on:
   push:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write # gh-pages ブランチへの push に必要
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  # 同じブランチの古い実行は取り消す
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   HUGO_VERSION: 0.166.0
@@ -19,8 +21,7 @@ env:
   DRAWIO_VERSION: 33.0.9
 
 jobs:
-  # どのブランチでもビルドまでは行い、壊れていないかを確認する
-  build:
+  build-and-deploy:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -28,9 +29,22 @@ jobs:
         with:
           fetch-depth: 0 # enableGitInfo（最終更新日の表示）に履歴を使う
 
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v6
+      - name: Decide publish path
+        id: target
+        run: |
+          owner="$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [[ "${GITHUB_REF_NAME}" == "main" ]]; then
+            dir=""
+          else
+            # feature/hugo-hextra → preview/feature-hugo-hextra
+            slug="$(echo "${GITHUB_REF_NAME}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')"
+            dir="preview/${slug}"
+          fi
+          base_url="https://${owner}.github.io/${repo}/${dir:+${dir}/}"
+          echo "dir=${dir}" >> "$GITHUB_OUTPUT"
+          echo "base_url=${base_url}" >> "$GITHUB_OUTPUT"
+          echo "公開先: ${base_url}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Setup Go
         # Hextra は Hugo Modules（Go Modules の仕組み）で取り込む
@@ -57,22 +71,21 @@ jobs:
         run: xvfb-run -a bash scripts/export-drawio.sh
 
       - name: Build site
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        run: |
+          hugo --gc --minify --baseURL "${{ steps.target.outputs.base_url }}"
+          touch public/.nojekyll
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+      - name: Deploy to gh-pages
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
-          path: public
-
-  # 公開は main ブランチのときだけ
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+          branch: gh-pages
+          folder: public
+          # main はルート、それ以外は preview/<ブランチ名>/ に置く
+          target-folder: ${{ steps.target.outputs.dir }}
+          # 古いファイルは消すが、main のデプロイでプレビューを消さないようにする
+          clean: true
+          clean-exclude: |
+            preview/
+          # 別ブランチのデプロイと同時に走っても上書きせず、rebase して push する
+          force: false
+          commit-message: "deploy: ${{ github.ref_name }}@${{ github.sha }}"
