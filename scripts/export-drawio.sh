@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# public/jobnets/*.drawio を SVG に書き出す。
+# static/jobnets/*.drawio を SVG に書き出す。
 #   CI   : xvfb-run -a scripts/export-drawio.sh
 #   macOS: scripts/export-drawio.sh   （draw.io Desktop がインストール済みの場合）
-# 書き出し先 public/jobnets/svg/ に SVG があると、ページは SVG 画像で図を表示する。
+# 書き出し先 static/jobnets/svg/ に SVG があると、ページは SVG 画像で図を表示する。
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-SRC_DIR="public/jobnets"
-OUT_DIR="public/jobnets/svg"
+SRC_DIR="static/jobnets"
+OUT_DIR="static/jobnets/svg"
 
 if [[ -n "${DRAWIO_BIN:-}" ]]; then
   DRAWIO="$DRAWIO_BIN"

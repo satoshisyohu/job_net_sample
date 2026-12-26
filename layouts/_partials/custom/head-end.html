@@ -1,0 +1,6 @@
+{{- /* toc: false のページは右側の目次の枠ごと消し、図と表に幅を使う */ -}}
+{{- if eq .Params.toc false }}
+<style>
+  .hextra-toc { display: none !important; }
+</style>
+{{- end }}

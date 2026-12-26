@@ -1,0 +1,58 @@
+/* ---------- ジョブネット図 ---------- */
+.jobnet {
+  margin: 1.5rem 0;
+}
+.jobnet-canvas {
+  display: block;
+  /* 図は背景透過なのでダークテーマでも読めるよう白地に置く */
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  overflow-x: auto;
+}
+.jobnet-canvas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.jobnet figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+.jobnet-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+.jobnet-links a {
+  text-decoration: underline;
+}
+
+/* ---------- 表 ---------- */
+/* 基本は折り返さず、最後の列（説明）だけ折り返す */
+.content table th,
+.content table td {
+  white-space: nowrap;
+}
+.content table td:last-child {
+  white-space: normal;
+  min-width: 14rem;
+}
+/* ジョブ一覧（7 列の表）はジョブ名と開始条件も折り返す */
+.content table:has(th:nth-child(7)) td:nth-child(2),
+.content table:has(th:nth-child(7)) td:nth-child(4) {
+  white-space: normal;
+  min-width: 8rem;
+}
+/* サブジョブネット一覧（起動条件の列が長い表）は起動条件も折り返す */
+.content table:has(th:nth-child(6)) td:nth-child(4) {
+  white-space: normal;
+  min-width: 10rem;
+}

@@ -1,4 +1,4 @@
 {
-  "recommendations": ["astro-build.astro-vscode", "hediet.vscode-drawio"],
+  "recommendations": ["hediet.vscode-drawio", "budparr.language-hugo-vscode"],
   "unwantedRecommendations": []
 }

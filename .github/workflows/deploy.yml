@@ -2,7 +2,6 @@ name: Deploy docs to GitHub Pages
 
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,29 +10,40 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 env:
+  HUGO_VERSION: 0.166.0
   # SVG 書き出しに使う draw.io Desktop のバージョン（ローカルと揃えると見た目の差が出にくい）
   DRAWIO_VERSION: 33.0.9
 
 jobs:
+  # どのブランチでもビルドまでは行い、壊れていないかを確認する
   build:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # enableGitInfo（最終更新日の表示）に履歴を使う
 
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - name: Setup Go
+        # Hextra は Hugo Modules（Go Modules の仕組み）で取り込む
+        uses: actions/setup-go@v7
         with:
-          node-version: 24
-          cache: npm
+          go-version-file: go.mod
+
+      - name: Install Hugo
+        run: |
+          curl -fsSL -o /tmp/hugo.deb \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i /tmp/hugo.deb
+          hugo version
 
       - name: Install draw.io Desktop
         run: |
@@ -46,21 +56,17 @@ jobs:
       - name: Export .drawio to SVG
         run: xvfb-run -a bash scripts/export-drawio.sh
 
-      - name: Install dependencies
-        run: npm ci
-
       - name: Build site
-        run: npm run build
-        env:
-          SITE_URL: ${{ steps.pages.outputs.origin }}
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: public
 
+  # 公開は main ブランチのときだけ
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
     environment:

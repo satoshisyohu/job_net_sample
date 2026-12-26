@@ -1,0 +1,81 @@
+# Hugo + Hextra の設定
+# baseURL は CI（actions/configure-pages）から --baseURL で上書きする
+baseURL: "http://localhost:1313/"
+title: 夜間バッチ ジョブネット
+locale: ja
+defaultContentLanguage: ja
+hasCJKLanguage: true
+enableRobotsTXT: true
+enableGitInfo: true
+
+module:
+  hugoVersion:
+    min: "0.146.0"
+  imports:
+    - path: github.com/imfing/hextra
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: ドキュメント
+      pageRef: /docs
+      weight: 1
+    - name: ジョブネット
+      pageRef: /docs/jobnets
+      weight: 2
+    - name: 検索
+      weight: 3
+      params:
+        type: search
+    - name: GitHub
+      weight: 4
+      url: "https://github.com/satoshisyohu/job_net_sample"
+      params:
+        icon: github
+
+params:
+  description: 保険業務の夜間バッチ処理（ジョブネット）を管理するサンプルドキュメント
+
+  navbar:
+    displayTitle: true
+    displayLogo: false
+    width: wide
+
+  page:
+    # ジョブネット図や広い表を見やすくするため広めにする
+    width: wide
+
+  theme:
+    default: system
+    displayToggle: true
+
+  footer:
+    enable: true
+    displayCopyright: false
+    displayPoweredBy: true
+    width: wide
+
+  displayUpdatedDate: true
+  dateFormat: "2006-01-02"
+
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content
+      tokenize: forward
+
+  editURL:
+    enable: true
+    base: "https://github.com/satoshisyohu/job_net_sample/edit/hugo-hextra/content"
+
+  highlight:
+    copy:
+      enable: true
+      display: hover

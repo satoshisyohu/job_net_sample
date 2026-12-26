@@ -1,24 +1,15 @@
-# build output
-dist/
-# generated types
-.astro/
-
-# dependencies
-node_modules/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
-.DS_Store
+# Hugo のビルド出力・キャッシュ
+public/
+resources/_gen/
+.hugo_build.lock
 
 # CI で .drawio から書き出す SVG（コミットしない）
-public/jobnets/svg/
+static/jobnets/svg/
+
+# macOS
+.DS_Store
+
+# main ブランチ（Starlight 版）に切り替えたときに残る Node.js の依存
+node_modules/
+dist/
+.astro/
