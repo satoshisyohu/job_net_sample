@@ -4,7 +4,7 @@
 ジョブネット図は draw.io で描き、CI で SVG に書き出してページに表示します。
 
 > [!NOTE]
-> `main` ブランチは同じ内容の Starlight（Astro）版です。このブランチ（`hugo-hextra`）は、Go に慣れたチーム向けに Hugo で作り直したものです。
+> `main` ブランチは同じ内容の Starlight（Astro）版です。このブランチ（`feature/hugo-hextra`）は、Go に慣れたチーム向けに Hugo で作り直したものです。
 
 > 掲載している業務・ジョブ・時刻はすべて説明用の架空のものです。
 

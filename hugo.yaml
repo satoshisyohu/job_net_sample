@@ -73,7 +73,7 @@ params:
 
   editURL:
     enable: true
-    base: "https://github.com/satoshisyohu/job_net_sample/edit/hugo-hextra/content"
+    base: "https://github.com/satoshisyohu/job_net_sample/edit/feature/hugo-hextra/content"
 
   highlight:
     copy:
