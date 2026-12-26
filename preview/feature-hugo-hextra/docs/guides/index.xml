@@ -1,0 +1,425 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>夜間バッチ ジョブネット – 記載ガイド</title><link>https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/docs/guides/</link><description>Recent content in 記載ガイド on 夜間バッチ ジョブネット</description><generator>Hugo -- gohugo.io</generator><language>ja</language><atom:link href="https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/docs/guides/index.xml" rel="self" type="application/rss+xml"/><item><title>ジョブネット図の記載ルール</title><link>https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/docs/guides/drawio-rules/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/docs/guides/drawio-rules/</guid><description>
+&lt;p&gt;ジョブネット図は draw.io（diagrams.net）で描きます。誰が描いても同じ読み方ができるように、次のルールに従ってください。
+迷ったら既存の図（例: &lt;code&gt;static/jobnets/jn_premium.drawio&lt;/code&gt;）をコピーして描き始めるのが確実です。&lt;/p&gt;
+&lt;h2 data-hextra-search-id="編集ツール"&gt;編集ツール&lt;span class="hx:absolute hx:-mt-20" id="編集ツール"&gt;&lt;/span&gt;
+&lt;a href="#%e7%b7%a8%e9%9b%86%e3%83%84%e3%83%bc%e3%83%ab" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;VS Code&lt;/strong&gt;: 拡張機能 &lt;a href="https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio" target="_blank" rel="noopener"&gt;Draw.io Integration&lt;/a&gt;（&lt;code&gt;hediet.vscode-drawio&lt;/code&gt;）を入れると、&lt;code&gt;.drawio&lt;/code&gt; ファイルを VS Code の中で直接編集できます。このリポジトリの推奨拡張に入れてあります。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;デスクトップ版 / Web 版&lt;/strong&gt;: &lt;a href="https://github.com/jgraph/drawio-desktop/releases" target="_blank" rel="noopener"&gt;draw.io Desktop&lt;/a&gt; または &lt;a href="https://app.diagrams.net/" target="_blank" rel="noopener"&gt;app.diagrams.net&lt;/a&gt; で開いて編集し、同じファイル名で保存します。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;ファイルは&lt;strong&gt;非圧縮の XML&lt;/strong&gt; で保存してください（draw.io の初期設定のままで問題ありません）。差分がレビューしやすくなります。&lt;/p&gt;
+&lt;h2 data-hextra-search-id="レイアウト"&gt;レイアウト&lt;span class="hx:absolute hx:-mt-20" id="レイアウト"&gt;&lt;/span&gt;
+&lt;a href="#%e3%83%ac%e3%82%a4%e3%82%a2%e3%82%a6%e3%83%88" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;要素&lt;/th&gt;
+&lt;th&gt;ルール&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;横軸&lt;/td&gt;
+&lt;td&gt;時刻。左から右へ時間が進む&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;縮尺&lt;/td&gt;
+&lt;td&gt;サブジョブネット図は 1 時間 = 480px（10分 = 80px）、メイン図は 1 時間 = 180px&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;箱の位置&lt;/td&gt;
+&lt;td&gt;左端 = 予定開始時刻&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;箱の幅&lt;/td&gt;
+&lt;td&gt;予定処理時間 − 36px（後続の箱との間に矢印の隙間を残すため）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;レーン（横の帯）&lt;/td&gt;
+&lt;td&gt;業務のまとまりごとに分ける（例: 受信／取込・消込／判定・通知）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;先行条件レーン&lt;/td&gt;
+&lt;td&gt;一番上に置き、他ジョブネットの終了や時刻起動を灰色の破線の箱で描く&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;行の高さ&lt;/td&gt;
+&lt;td&gt;104px（箱の高さは 86px）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 data-hextra-search-id="図形と色"&gt;図形と色&lt;span class="hx:absolute hx:-mt-20" id="図形と色"&gt;&lt;/span&gt;
+&lt;a href="#%e5%9b%b3%e5%bd%a2%e3%81%a8%e8%89%b2" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;図形&lt;/th&gt;
+&lt;th&gt;意味&lt;/th&gt;
+&lt;th&gt;スタイル&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;青の角丸四角&lt;/td&gt;
+&lt;td&gt;ジョブ&lt;/td&gt;
+&lt;td&gt;塗り &lt;code&gt;#dae8fc&lt;/code&gt; / 線 &lt;code&gt;#6c8ebf&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;オレンジの書類形&lt;/td&gt;
+&lt;td&gt;ファイル到着待ちジョブ&lt;/td&gt;
+&lt;td&gt;塗り &lt;code&gt;#ffe6cc&lt;/code&gt; / 線 &lt;code&gt;#d79b00&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;緑の二重線四角&lt;/td&gt;
+&lt;td&gt;サブジョブネット（メイン図のみ）&lt;/td&gt;
+&lt;td&gt;塗り &lt;code&gt;#d5e8d4&lt;/code&gt; / 線 &lt;code&gt;#82b366&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;灰色の破線の角丸四角&lt;/td&gt;
+&lt;td&gt;先行条件（他ジョブネットの終了・時刻）&lt;/td&gt;
+&lt;td&gt;塗り &lt;code&gt;#f5f5f5&lt;/code&gt; / 線 &lt;code&gt;#666666&lt;/code&gt;、破線&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;赤のひし形&lt;/td&gt;
+&lt;td&gt;マイルストーン（オンライン開局など）&lt;/td&gt;
+&lt;td&gt;塗り &lt;code&gt;#f8cecc&lt;/code&gt; / 線 &lt;code&gt;#b85450&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;枠線が破線&lt;/td&gt;
+&lt;td&gt;月末営業日のみ実行&lt;/td&gt;
+&lt;td&gt;上の各図形に &lt;code&gt;dashed=1&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 data-hextra-search-id="実行基盤のバッジ"&gt;実行基盤のバッジ&lt;span class="hx:absolute hx:-mt-20" id="実行基盤のバッジ"&gt;&lt;/span&gt;
+&lt;a href="#%e5%ae%9f%e8%a1%8c%e5%9f%ba%e7%9b%a4%e3%81%ae%e3%83%90%e3%83%83%e3%82%b8" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;ジョブがどこで動くかは、箱の右上に付ける**バッジ（Google Cloud のアイコン＋名前）**で示します。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;バッジ&lt;/th&gt;
+&lt;th&gt;実行基盤&lt;/th&gt;
+&lt;th&gt;使い分けの目安&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Dataflow のアイコン＋「Dataflow」&lt;/td&gt;
+&lt;td&gt;Google Cloud Dataflow&lt;/td&gt;
+&lt;td&gt;大量データの取込・変換・集計&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;GKE のアイコン＋「GKE」&lt;/td&gt;
+&lt;td&gt;Google Kubernetes Engine&lt;/td&gt;
+&lt;td&gt;業務ロジック・判定・外部連携&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;バッジなし&lt;/td&gt;
+&lt;td&gt;ジョブ管理サーバ&lt;/td&gt;
+&lt;td&gt;ファイル到着待ち、バックアップ、閉局確認など&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;アイコンは draw.io 標準の Google Cloud 図形を使います。左下の「その他の図形」で &lt;strong&gt;Google Cloud Platform&lt;/strong&gt; を有効にすると、図形パネルに出てきます。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;実行基盤&lt;/th&gt;
+&lt;th&gt;アイコンのスタイル&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Dataflow&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;shape=mxgraph.gcp2.cloud_dataflow;fillColor=#5184F3;strokeColor=none;&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;GKE&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;shape=mxgraph.gcp2.container_engine;fillColor=#5184F3;strokeColor=none;&lt;/code&gt;（図形パネルでの名前は Kubernetes Engine）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;バッジは&lt;strong&gt;ジョブの箱の子要素&lt;/strong&gt;にしてあるので、箱を動かすと一緒に動きます。新しいジョブに付けるときは、既存のバッジをコピーして新しいジョブの箱の上に貼り付け、文字とアイコンを差し替えるのが簡単です。&lt;/p&gt;
+&lt;p&gt;Google Cloud のアイコンは、小さく表示すると製品ごとの見分けがつきにくくなります。そのため、アイコンだけにせず、必ず製品名の文字を添えてください。&lt;/p&gt;
+&lt;h2 data-hextra-search-id="ラベルの書き方"&gt;ラベルの書き方&lt;span class="hx:absolute hx:-mt-20" id="ラベルの書き方"&gt;&lt;/span&gt;
+&lt;a href="#%e3%83%a9%e3%83%99%e3%83%ab%e3%81%ae%e6%9b%b8%e3%81%8d%e6%96%b9" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;箱の中は次の順で書きます。&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;PRM050 ← ジョブID（太字）
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;収納消込 ← ジョブ名
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;🕘 22:00 起動 ← 時刻起動がある場合のみ
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;予定 22:50〜23:30 ← 予定開始〜予定終了
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;⌛ 期限 23:30 ← ジョブ単位の終了期限がある場合のみ（赤 #C00000）
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;n2-highmem-4 × 4〜20 ← Dataflow の場合のみ。マシンタイプ × 初期〜最大ワーカー数（青 #1a4fbf、9px）&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="コードをコピー"
+aria-label="コードをコピー"
+data-copied-label="コピーしました！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;Dataflow の設定を変えたときは、図のこの行、ジョブの属性、ページの「Dataflow の設定」表の 3 か所を直してください。&lt;/p&gt;
+&lt;h2 data-hextra-search-id="矢印と期限線"&gt;矢印と期限線&lt;span class="hx:absolute hx:-mt-20" id="矢印と期限線"&gt;&lt;/span&gt;
+&lt;a href="#%e7%9f%a2%e5%8d%b0%e3%81%a8%e6%9c%9f%e9%99%90%e7%b7%9a" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;線&lt;/th&gt;
+&lt;th&gt;意味&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;黒の実線矢印&lt;/td&gt;
+&lt;td&gt;先行ジョブが正常終了したら起動する&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;灰色の破線矢印＋ラベル&lt;/td&gt;
+&lt;td&gt;条件付きの依存（「月末のみ」）、他ジョブネットのジョブとの待合せ（「待合せ」）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;赤の縦線&lt;/td&gt;
+&lt;td&gt;ジョブネットの終了期限&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;矢印は箱の&lt;strong&gt;右辺から出して左辺に入れる&lt;/strong&gt;のが基本です（スタイル: &lt;code&gt;edgeStyle=orthogonalEdgeStyle&lt;/code&gt;）。線が他の箱を横切る場合は、出入りの位置を上辺・下辺に変えて避けます。&lt;/p&gt;
+&lt;h2 data-hextra-search-id="レイヤ"&gt;レイヤ&lt;span class="hx:absolute hx:-mt-20" id="レイヤ"&gt;&lt;/span&gt;
+&lt;a href="#%e3%83%ac%e3%82%a4%e3%83%a4" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;レイヤ&lt;/th&gt;
+&lt;th&gt;内容&lt;/th&gt;
+&lt;th&gt;備考&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;時間軸&lt;/td&gt;
+&lt;td&gt;時刻の目盛り、グリッド線、期限線&lt;/td&gt;
+&lt;td&gt;ロックしてあるので、うっかり動かさない。編集時は「レイヤ」パネルでロックを外す&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ジョブ&lt;/td&gt;
+&lt;td&gt;レーン、ジョブ、矢印&lt;/td&gt;
+&lt;td&gt;普段の編集はこのレイヤ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;凡例&lt;/td&gt;
+&lt;td&gt;凡例&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 data-hextra-search-id="ジョブの属性データ"&gt;ジョブの属性（データ）&lt;span class="hx:absolute hx:-mt-20" id="ジョブの属性データ"&gt;&lt;/span&gt;
+&lt;a href="#%e3%82%b8%e3%83%a7%e3%83%96%e3%81%ae%e5%b1%9e%e6%80%a7%e3%83%87%e3%83%bc%e3%82%bf" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;ジョブの箱には、右クリック →「データを編集」で次の属性を付けています。ビューアで開くと、&lt;code&gt;tooltip&lt;/code&gt; の内容がマウスオーバーで表示されます。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;属性&lt;/th&gt;
+&lt;th&gt;内容&lt;/th&gt;
+&lt;th&gt;例&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;job_id&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;ジョブID&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;PRM010&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;job_name&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;ジョブ名&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;口座振替結果受信待ち&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;job_type&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;種別&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;ファイル待ち&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;platform&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;実行基盤&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;Dataflow&lt;/code&gt; / &lt;code&gt;GKE&lt;/code&gt; / &lt;code&gt;ジョブ管理サーバ&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;df_machine_type&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Dataflow のマシンタイプ（Dataflow のみ）&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;n2-highmem-4&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;df_num_workers&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Dataflow の初期ワーカー数（Dataflow のみ）&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;4&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;df_max_workers&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Dataflow の最大ワーカー数（Dataflow のみ）&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;20&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;start_condition&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;開始条件&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;ジョブネット起動時 かつ 22:00 到来&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;deadline&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;終了期限&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;23:30&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tooltip&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;処理内容と異常時の対応&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;div
+data-alert="tip" class="hextra-alert"
+&gt;
+&lt;p class="hextra-alert-title"&gt;&lt;svg height=16px class="hextra-alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/&gt;&lt;/svg&gt;&lt;span class="hextra-alert-title-text"&gt;Tip&lt;/span&gt;
+&lt;/p&gt;
+&lt;div class="hextra-alert-content"&gt;&lt;p&gt;図の内容とページの「ジョブ一覧」表は手で同期しています。図を変えたら表も直してください。&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</description></item><item><title>ジョブネットの追加・変更手順</title><link>https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/docs/guides/add-jobnet/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/docs/guides/add-jobnet/</guid><description>
+&lt;h2 data-hextra-search-id="全体の流れ"&gt;全体の流れ&lt;span class="hx:absolute hx:-mt-20" id="全体の流れ"&gt;&lt;/span&gt;
+&lt;a href="#%e5%85%a8%e4%bd%93%e3%81%ae%e6%b5%81%e3%82%8c" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;.drawio を編集 ─→ ページ(.md)を編集 ─→ ローカルで確認 ─→ プルリクエスト ─→ main にマージ
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; │
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; GitHub Actions: SVG書き出し → Hugo でビルド → GitHub Pages に公開&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="コードをコピー"
+aria-label="コードをコピー"
+data-copied-label="コピーしました！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 data-hextra-search-id="1-ジョブネット図を描く"&gt;1. ジョブネット図を描く&lt;span class="hx:absolute hx:-mt-20" id="1-ジョブネット図を描く"&gt;&lt;/span&gt;
+&lt;a href="#1-%e3%82%b8%e3%83%a7%e3%83%96%e3%83%8d%e3%83%83%e3%83%88%e5%9b%b3%e3%82%92%e6%8f%8f%e3%81%8f" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;既存の図をコピーして、新しいファイルを作ります。&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cp static/jobnets/jn_premium.drawio static/jobnets/jn_newjob.drawio&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="コードをコピー"
+aria-label="コードをコピー"
+data-copied-label="コピーしました！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;VS Code（Draw.io Integration 拡張）か draw.io Desktop で開いて編集します。描き方は&lt;a href="https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/docs/guides/drawio-rules/"&gt;記載ルール&lt;/a&gt;に従ってください。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 data-hextra-search-id="2-ページを作る"&gt;2. ページを作る&lt;span class="hx:absolute hx:-mt-20" id="2-ページを作る"&gt;&lt;/span&gt;
+&lt;a href="#2-%e3%83%9a%e3%83%bc%e3%82%b8%e3%82%92%e4%bd%9c%e3%82%8b" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;content/docs/jobnets/&lt;/code&gt; に &lt;code&gt;.md&lt;/code&gt; ファイルを作ります。既存のページをコピーするのが簡単です。&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nn"&gt;---&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;title&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;JN_NEWJOB 新しいジョブネット&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;description&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;このジョブネットの説明&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;weight&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;9&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# サイドバーでの並び順&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;toc&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;false&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# 右側の目次を出さない（図と表を広く見せる）&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nn"&gt;---&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gu"&gt;## ジョブネット図
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;{{&amp;lt; jobnet file=&amp;#34;jn_newjob.drawio&amp;#34; title=&amp;#34;JN_NEWJOB 新しいジョブネット&amp;#34; &amp;gt;}}
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gu"&gt;## ジョブ一覧
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| ジョブID | ジョブ名 | 実行基盤 | 開始条件 | 予定 | 終了期限 | 処理内容 |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| --- | --- | --- | --- | --- | --- | --- |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gu"&gt;## Dataflow の設定
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| ジョブID | ジョブ名 | マシンタイプ | 初期ワーカー数 | 最大ワーカー数 | 備考 |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| --- | --- | --- | --- | --- | --- |&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="コードをコピー"
+aria-label="コードをコピー"
+data-copied-label="コピーしました！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;jobnet&lt;/code&gt; ショートコードの &lt;code&gt;file&lt;/code&gt; には、&lt;code&gt;static/jobnets/&lt;/code&gt; に置いた &lt;code&gt;.drawio&lt;/code&gt; のファイル名を書きます。ファイルが無いとビルドがエラーで止まるので、書き間違いにすぐ気づけます。&lt;/li&gt;
+&lt;li&gt;Dataflow で動くジョブがある場合は、「Dataflow の設定」の表も書いてください（無ければ見出しごと省きます）。&lt;/li&gt;
+&lt;li&gt;他のページへのリンクは &lt;code&gt;[JN_PRE](jn-pre.md)&lt;/code&gt; のように &lt;strong&gt;&lt;code&gt;.md&lt;/code&gt; ファイルへの相対パス&lt;/strong&gt;で書きます。ビルド時にページの URL に変換されるうえ、GitHub 上で Markdown を開いたときもリンクをたどれます。&lt;/li&gt;
+&lt;li&gt;注記は GitHub と同じ書き方（&lt;code&gt;&amp;gt; [!NOTE]&lt;/code&gt;、&lt;code&gt;&amp;gt; [!WARNING]&lt;/code&gt; など）が使えます。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;サイドバーには自動で追加されます。メイン図（&lt;code&gt;jn_nightly.drawio&lt;/code&gt;）と&lt;a href="https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/docs/jobnets/"&gt;全体ページ&lt;/a&gt;、&lt;a href="https://satoshisyohu.github.io/job_net_sample/preview/feature-hugo-hextra/docs/overview/timetable/"&gt;タイムテーブル&lt;/a&gt;にも追記してください。&lt;/p&gt;
+&lt;h2 data-hextra-search-id="3-ローカルで確認する"&gt;3. ローカルで確認する&lt;span class="hx:absolute hx:-mt-20" id="3-ローカルで確認する"&gt;&lt;/span&gt;
+&lt;a href="#3-%e3%83%ad%e3%83%bc%e3%82%ab%e3%83%ab%e3%81%a7%e7%a2%ba%e8%aa%8d%e3%81%99%e3%82%8b" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Hugo（extended 版、v0.166.0）と Go をインストールしておきます。Go は、テーマ（Hextra）を Hugo Modules で取り込むために使います。&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;hugo server &lt;span class="c1"&gt;# http://localhost:1313/ で確認（保存すると自動で再読み込み）&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="コードをコピー"
+aria-label="コードをコピー"
+data-copied-label="コピーしました！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;ローカルでは、図は diagrams.net のビューアで &lt;code&gt;.drawio&lt;/code&gt; を直接表示します（インターネット接続が必要です）。
+draw.io Desktop を入れてあれば、CI と同じ SVG 表示で確認することもできます。&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;bash scripts/export-drawio.sh &lt;span class="c1"&gt;# static/jobnets/svg/ に SVG を書き出す&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;hugo server&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="コードをコピー"
+aria-label="コードをコピー"
+data-copied-label="コピーしました！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;書き出した SVG は &lt;code&gt;.gitignore&lt;/code&gt; に入っているのでコミットされません。&lt;/p&gt;
+&lt;h2 data-hextra-search-id="4-公開する"&gt;4. 公開する&lt;span class="hx:absolute hx:-mt-20" id="4-公開する"&gt;&lt;/span&gt;
+&lt;a href="#4-%e5%85%ac%e9%96%8b%e3%81%99%e3%82%8b" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;push すると、GitHub Actions（&lt;code&gt;.github/workflows/deploy.yml&lt;/code&gt;）が次の順に動き、&lt;strong&gt;ブランチごとに&lt;/strong&gt;公開します。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;draw.io Desktop をインストールし、&lt;code&gt;.drawio&lt;/code&gt; をすべて SVG に書き出す&lt;/li&gt;
+&lt;li&gt;Hugo でサイトをビルドする&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gh-pages&lt;/code&gt; ブランチに置き、GitHub Pages で公開する&lt;/li&gt;
+&lt;/ol&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;ブランチ&lt;/th&gt;
+&lt;th&gt;公開先&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;main&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;https://&amp;lt;owner&amp;gt;.github.io/&amp;lt;repo&amp;gt;/&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;それ以外&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;https://&amp;lt;owner&amp;gt;.github.io/&amp;lt;repo&amp;gt;/preview/&amp;lt;ブランチ名&amp;gt;/&lt;/code&gt;（&lt;code&gt;/&lt;/code&gt; は &lt;code&gt;-&lt;/code&gt; に置き換え）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;プルリクエストを出す前に、自分のブランチのプレビューで見た目を確認できます。
+ブランチを削除すると、そのブランチのプレビューも自動で削除されます。&lt;/p&gt;
+&lt;h3 data-hextra-search-id="初回だけ必要な設定"&gt;初回だけ必要な設定&lt;span class="hx:absolute hx:-mt-20" id="初回だけ必要な設定"&gt;&lt;/span&gt;
+&lt;a href="#%e5%88%9d%e5%9b%9e%e3%81%a0%e3%81%91%e5%bf%85%e8%a6%81%e3%81%aa%e8%a8%ad%e5%ae%9a" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;GitHub のリポジトリで &lt;strong&gt;Settings → Pages → Build and deployment&lt;/strong&gt; を次のようにしてください。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Source&lt;/strong&gt;: Deploy from a branch&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Branch&lt;/strong&gt;: &lt;code&gt;gh-pages&lt;/code&gt; / &lt;code&gt;/ (root)&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>
